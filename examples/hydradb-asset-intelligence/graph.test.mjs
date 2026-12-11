@@ -28,3 +28,11 @@ test('scripted transport verifies real query result handling and replay',async()
  const first=await indexAndVerify(g,client), second=await indexAndVerify(g,client);
  assert.deepEqual(report(first,seed),report(second,seed));assert.equal(edges.size,g.edges.length);
 });
+const live=process.env.HYDRADB_DISPOSABLE==='yes'&&['HYDRADB_URL','HYDRADB_GRAPH','HYDRADB_CELL','HYDRADB_NAMESPACE','HYDRADB_TOKEN'].every(k=>process.env[k]);
+test('live HydraDB round trip matches the offline report and replays',{skip:!live&&'set the HydraDB variables and HYDRADB_DISPOSABLE=yes'},async()=>{
+ const g=makeGraph({...fixture,scope:'live-test'}), offline=report(g,seed);
+ const first=await indexAndVerify(g,new HydraClient()), second=await indexAndVerify(g,new HydraClient());
+ assert.equal(first.edges.length,g.edges.length);
+ assert.deepEqual(report(first,seed),offline);assert.deepEqual(report(second,seed),offline);
+ await assert.rejects(indexAndVerify(g,new HydraClient({...process.env,HYDRADB_TOKEN:'rejected-'+'x'.repeat(32)})),/HydraDB HTTP 401/);
+});
