@@ -1,0 +1,77 @@
+{
+  "synthetic": true,
+  "scope": "creative-demo",
+  "seed": "Asset:hero",
+  "records": [
+    {
+      "kind": "Asset",
+      "key": "hero"
+    },
+    {
+      "kind": "Asset",
+      "key": "banner"
+    },
+    {
+      "kind": "Asset",
+      "key": "other"
+    },
+    {
+      "kind": "Campaign",
+      "key": "summer"
+    },
+    {
+      "kind": "Product",
+      "key": "p1"
+    },
+    {
+      "kind": "Collection",
+      "key": "c1"
+    },
+    {
+      "kind": "ContentReference",
+      "key": "page"
+    }
+  ],
+  "links": [
+    {
+      "to": "Campaign:summer",
+      "type": "CAMPAIGN",
+      "from": "Asset:hero"
+    },
+    {
+      "to": "Campaign:summer",
+      "type": "CAMPAIGN",
+      "from": "Asset:banner"
+    },
+    {
+      "to": "Product:p1",
+      "type": "PRODUCT",
+      "from": "Asset:hero"
+    },
+    {
+      "to": "Product:p1",
+      "type": "PRODUCT",
+      "from": "Asset:banner"
+    },
+    {
+      "to": "Product:p1",
+      "type": "PRODUCT",
+      "from": "Asset:other"
+    },
+    {
+      "to": "Asset:hero",
+      "type": "DERIVED_FROM",
+      "from": "Asset:banner"
+    },
+    {
+      "to": "Asset:banner",
+      "type": "REFERENCES",
+      "from": "ContentReference:page"
+    }
+  ],
+  "expectedField": "recommendations",
+  "expected": [
+    "Asset:banner",
+    "Asset:other"
+  ]
+}
