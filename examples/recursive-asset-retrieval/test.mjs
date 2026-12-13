@@ -1,0 +1,16 @@
+import assert from "node:assert/strict";
+import {evolve, retrievalScore, retrievalDemo} from "./optimizer.mjs";
+const first=retrievalDemo();
+const second=retrievalDemo();
+assert.deepEqual(first,second);
+assert.ok(first.recommended);
+assert.ok(first.approvalRequired);
+assert.ok(first.holdout.candidate>first.holdout.baseline);
+assert.ok(first.evaluations<=60);
+assert.equal(first.history.length,first.evaluations);
+assert.equal(retrievalScore({lexical:1,semantic:1,metadata:1},[{assets:[{id:"x",authorized:false,relevance:3,lexical:1,semantic:1,metadata:1}]}]),0);
+const rejected=evolve({baseline:{x:0},train:[0],holdout:[0],score:p=>p.x,operators:[{name:"invalid",apply:()=>({x:9})}],guard:p=>p.x<=1,iterations:3,budget:2});
+assert.equal(rejected.recommended,false);
+assert.equal(rejected.evaluations,2);
+assert.ok(rejected.history.every(x=>x.reason==="constraint"));
+console.log("All checks passed");
